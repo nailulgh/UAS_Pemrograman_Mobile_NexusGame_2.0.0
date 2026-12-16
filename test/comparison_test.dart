@@ -441,4 +441,86 @@ void main() {
       expect(parseReleaseDate('   '), isNull);
     },
   );
+
+  testWidgets(
+    'dialog slot penuh mengganti slot terpilih dan retry parsial memulihkan Slot B',
+    (tester) async {
+      var failSlotB = true;
+      final api = mockApi((req) async {
+        if (req.url.path.endsWith('/games')) {
+          return jsonResponse([
+            gameJson(1, title: 'Apex Alpha'),
+            gameJson(2, title: 'Beta Strike'),
+            gameJson(3, title: 'Gamma Quest'),
+          ]);
+        }
+        final id = int.parse(req.url.queryParameters['id']!);
+        if (id == 2 && failSlotB) {
+          return http.Response('server error', 500);
+        }
+        return jsonResponse(
+          id == 1
+              ? _detailPayload(1, title: 'Apex Alpha', memory: '8 GB RAM')
+              : id == 2
+              ? _detailPayload(2, title: 'Beta Strike', memory: '6 GB RAM')
+              : _detailPayload(3, title: 'Gamma Quest', memory: '4 GB RAM'),
+        );
+      });
+
+      await tester.pumpWidget(MyApp(api: api, store: MemoryStore()));
+      await tester.pumpAndSettle();
+
+      // Scroll ke daftar katalog Home lalu isi Slot A & Slot B (Slot B gagal dulu)
+      final homeScroll = find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          )
+          .first;
+      await tester.drag(homeScroll, const Offset(0, -350));
+      await tester.pumpAndSettle();
+
+      final compareButtons = find.byTooltip('Tambahkan ke perbandingan');
+      await tester.tap(compareButtons.at(0));
+      await tester.pumpAndSettle();
+      await tester.tap(compareButtons.at(1));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Compare'));
+      await tester.pumpAndSettle();
+      expect(find.text('Apex Alpha'), findsOneWidget);
+      expect(find.text('Coba lagi'), findsOneWidget);
+
+      // Retry parsial Slot B berhasil tanpa menghapus Slot A
+      failSlotB = false;
+      await tester.tap(find.text('Coba lagi'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Beta Strike membutuhkan 2 GB lebih sedikit'),
+        findsOneWidget,
+      );
+
+      // Kembali ke Home lalu ketuk Compare pada game ke-3 -> dialog slot penuh
+      await tester.tap(find.text('Home'));
+      await tester.pumpAndSettle();
+      ScaffoldMessenger.of(tester.element(find.text('Home'))).clearSnackBars();
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Tambahkan ke perbandingan').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Slot perbandingan penuh'), findsOneWidget);
+      expect(find.text('Ganti Slot A (Apex Alpha)'), findsOneWidget);
+      expect(find.text('Ganti Slot B (Beta Strike)'), findsOneWidget);
+
+      await tester.tap(find.text('Ganti Slot B (Beta Strike)'));
+      await tester.pumpAndSettle();
+      expect(find.text('Gamma Quest mengisi Slot B.'), findsOneWidget);
+
+      await tester.tap(find.text('Compare'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Gamma Quest membutuhkan 4 GB lebih sedikit'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

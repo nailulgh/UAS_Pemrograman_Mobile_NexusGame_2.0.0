@@ -11,7 +11,12 @@ Dokumen ini merangkum titik status terakhir proyek agar dapat dilanjutkan oleh p
   - `c05f263` — M3: Explore discovery dengan filter/sorting independen.
   - `a86d850` — M4: Convenience P1 (Riwayat, Game Serupa, Website) & **Gate P1 PASS**.
   - `f9c3915` — M5: Game Comparison P2 & **Gate P2 PASS**.
-  - Checkpoint berikutnya (setelah dokumen ini dibuat): dokumentasi final M6/M7.
+  - `bf72e95` — M6/M7: Dokumentasi awal & handoff.
+  - `4eaacd1` — Prioritas 1: Perbaikan tombol `+` GamePickerPage, pembaruan 12 screenshot Android 17, dan ekspor PDF `docs/LAPORAN_UAS_NexusGame_Store_2.0.pdf`.
+  - `19a3b22` — Prioritas 2: Kontras tema (`snackBarTheme`, `outlinedButtonTheme`, `chipTheme`, `ReadMoreText`), edge case Comparison/tanggal, dan pembaruan `README.md`.
+- **Remote Git:**
+  - `origin` → `https://github.com/nailulgh/UTS_Teory_Game_App` (repo UTS asli; `main` di `31be5b5` hanya menambahkan tautan ke repo UAS).
+  - `uas` → `https://github.com/nailulgh/UAS_Pemrograman_Mobile_NexusGame_2.0.0.git` (repo UAS public; branch `main` dan `uas/nexusgame-store-2.0`).
 - **File lokal yang sengaja tidak di-commit (referensi/arsip):**
   - `MASTER_PROMPT_CODEX_NexusGame_Store_2.0.md`
   - `PRD_NexusGame_Store_2.0_v1.2_Final.md`
@@ -48,7 +53,5 @@ Semua perintah dijalankan setelah edit kode terakhir:
 
 ## 5. Langkah Tersisa Sebelum Pengumpulan (Manual oleh Pengguna)
 
-1. Tinjau `docs/LAPORAN_UAS.md`, lengkapi cover (tambahkan logo fakultas), dan ekspor ke format **PDF**.
-2. Buat repository GitHub **baru dan public** (mis. `UAS_NexusGame_Store`), pastikan file arsip lokal/referensi (`.pdf`, `.zip`, PRD, master prompt) tidak ikut terunggah bila tidak diinginkan, lalu push branch `uas/nexusgame-store-2.0` (atau `main` di repo baru). Jangan timpa repo UTS asli (`https://github.com/nailulgh/UTS_Teory_Game_App`).
-3. Unggah laporan PDF final ke Google Drive dengan izin akses **Anyone with the link (Viewer)**.
-4. Uji kedua tautan (GitHub public & Drive viewer) dari sesi incognito/tanpa login sebelum tenggat Jumat, 18 Desember 2026, pukul 23.59 WIB.
+1. Unggah `docs/LAPORAN_UAS_NexusGame_Store_2.0.pdf` ke Google Drive dengan izin akses **Anyone with the link (Viewer)**.
+2. Uji kedua tautan (`https://github.com/nailulgh/UAS_Pemrograman_Mobile_NexusGame_2.0.0` & Google Drive viewer) dari sesi incognito/tanpa login sebelum tenggat Jumat, 18 Desember 2026, pukul 23.59 WIB.

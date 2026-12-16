@@ -73,5 +73,6 @@ Bukti visual berada di [docs/screenshots](screenshots/). Gate teknis **P0 PASS**
   - `.dart_tool/tooling/flutter/bin/flutter analyze --no-pub` PASS (0 issues).
   - `.dart_tool/tooling/flutter/bin/flutter test --no-pub` PASS (25/25 lulus).
   - `.dart_tool/tooling/flutter/bin/flutter build apk --debug --no-pub` PASS (`build/app/outputs/flutter-apk/app-debug.apk`).
-- Dokumentasi diperbarui: [README.md](../README.md), [LAPORAN_UAS.md](LAPORAN_UAS.md), [HANDOFF.md](HANDOFF.md), dan dokumen ini.
-- Pekerjaan pengumpulan terpisah (manual oleh pengguna): membuat repository GitHub baru yang public dan mengunggah laporan PDF ke Google Drive dengan akses Viewer.
+- Dokumentasi diperbarui: [README.md](../README.md), [LAPORAN_UAS.md](LAPORAN_UAS.md), [LAPORAN_UAS_NexusGame_Store_2.0.pdf](LAPORAN_UAS_NexusGame_Store_2.0.pdf), [HANDOFF.md](HANDOFF.md), dan dokumen ini.
+- Publikasi GitHub: remote `uas` mengarah ke `https://github.com/nailulgh/UAS_Pemrograman_Mobile_NexusGame_2.0.0.git` (branch `main` dan `uas/nexusgame-store-2.0`), sementara repo UTS asli (`origin` → `https://github.com/nailulgh/UTS_Teory_Game_App`, branch `main` @ `31be5b5`) tetap utuh dan hanya menambahkan tautan ke repo UAS di `README.md`.
+- Pekerjaan pengumpulan terpisah (manual oleh pengguna): mengunggah `docs/LAPORAN_UAS_NexusGame_Store_2.0.pdf` ke Google Drive dengan akses **Anyone with the link (Viewer)** dan memverifikasi tautan di jendela incognito.
