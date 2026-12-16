@@ -4,15 +4,25 @@ import '../core/app_theme.dart';
 import '../model/game.dart';
 import '../util/discovery.dart';
 import '../viewmodel/catalog_viewmodel.dart';
+import '../viewmodel/comparison_viewmodel.dart';
 import '../viewmodel/library_viewmodel.dart';
 import '../widgets/common.dart';
+import '../widgets/compare_button.dart';
 import '../widgets/favorite_button.dart';
 
 class ExplorePage extends StatefulWidget {
-  const ExplorePage({super.key, required this.catalog, required this.library});
+  const ExplorePage({
+    super.key,
+    required this.catalog,
+    required this.library,
+    required this.compare,
+    required this.onOpenCompare,
+  });
 
   final CatalogViewModel catalog;
   final LibraryViewModel library;
+  final ComparisonViewModel compare;
+  final VoidCallback onOpenCompare;
 
   @override
   State<ExplorePage> createState() => _ExplorePageState();
@@ -162,7 +172,17 @@ class _ExplorePageState extends State<ExplorePage> {
   Widget _card(Game game) => GameCard(
     game,
     key: ValueKey(game.id),
-    actions: FavoriteButton(game, widget.library),
+    actions: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        CompareButton(
+          game,
+          widget.compare,
+          onOpenCompare: widget.onOpenCompare,
+        ),
+        FavoriteButton(game, widget.library),
+      ],
+    ),
   );
 
   Widget _header(List<String> genres, List<PlatformFilter> platforms) => Column(

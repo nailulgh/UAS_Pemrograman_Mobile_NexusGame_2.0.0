@@ -9,8 +9,10 @@ import '../model/game.dart';
 import '../service/url_opener.dart';
 import '../util/discovery.dart';
 import '../viewmodel/catalog_viewmodel.dart';
+import '../viewmodel/comparison_viewmodel.dart';
 import '../viewmodel/fetchgame.dart';
 import '../widgets/common.dart';
+import '../widgets/compare_button.dart';
 import '../widgets/favorite_button.dart';
 import '../viewmodel/library_viewmodel.dart';
 
@@ -22,6 +24,8 @@ class Detail extends StatefulWidget {
     required this.library,
     required this.history,
     required this.catalog,
+    required this.compare,
+    required this.onOpenCompare,
     required this.urlOpener,
   });
 
@@ -30,6 +34,8 @@ class Detail extends StatefulWidget {
   final LibraryViewModel library;
   final LibraryViewModel history;
   final CatalogViewModel catalog;
+  final ComparisonViewModel compare;
+  final VoidCallback onOpenCompare;
   final UrlOpener urlOpener;
 
   @override
@@ -195,6 +201,33 @@ class _DetailState extends State<Detail> {
               ),
               const SizedBox(height: 16),
               _website(game),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: ListenableBuilder(
+                  listenable: widget.compare,
+                  builder: (context, _) {
+                    final selected = widget.compare.contains(game.id);
+                    return OutlinedButton.icon(
+                      onPressed: () => handleAddToCompare(
+                        context,
+                        widget.compare,
+                        game.toSummary(),
+                        widget.onOpenCompare,
+                      ),
+                      icon: Icon(
+                        Icons.compare_arrows_rounded,
+                        color: selected ? brandSecondary : null,
+                      ),
+                      label: Text(
+                        selected
+                            ? 'Sudah di perbandingan'
+                            : 'Tambah ke perbandingan',
+                      ),
+                    );
+                  },
+                ),
+              ),
               const SizedBox(height: 16),
               _panel(
                 'Deskripsi Game',
@@ -326,7 +359,20 @@ class _DetailState extends State<Detail> {
               )
             else
               for (final game in games)
-                GameCard(game, actions: FavoriteButton(game, widget.library)),
+                GameCard(
+                  game,
+                  actions: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      CompareButton(
+                        game,
+                        widget.compare,
+                        onOpenCompare: widget.onOpenCompare,
+                      ),
+                      FavoriteButton(game, widget.library),
+                    ],
+                  ),
+                ),
           ],
         ),
       );

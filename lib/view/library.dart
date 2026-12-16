@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_theme.dart';
+import '../viewmodel/comparison_viewmodel.dart';
 import '../viewmodel/library_viewmodel.dart';
 import '../widgets/common.dart';
+import '../widgets/compare_button.dart';
 import '../widgets/favorite_button.dart';
 
 class LibraryPage extends StatefulWidget {
@@ -10,12 +12,16 @@ class LibraryPage extends StatefulWidget {
     super.key,
     required this.library,
     required this.history,
+    required this.compare,
     required this.onBrowse,
+    required this.onOpenCompare,
   });
 
   final LibraryViewModel library;
   final LibraryViewModel history;
+  final ComparisonViewModel compare;
   final VoidCallback onBrowse;
+  final VoidCallback onOpenCompare;
 
   @override
   State<LibraryPage> createState() => _LibraryPageState();
@@ -249,7 +255,17 @@ class _LibraryPageState extends State<LibraryPage> {
                               ? Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    FavoriteButton(game, widget.library),
+                                    Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        CompareButton(
+                                          game,
+                                          widget.compare,
+                                          onOpenCompare: widget.onOpenCompare,
+                                        ),
+                                        FavoriteButton(game, widget.library),
+                                      ],
+                                    ),
                                     IconButton(
                                       tooltip: 'Hapus dari riwayat',
                                       icon: const Icon(
@@ -267,7 +283,17 @@ class _LibraryPageState extends State<LibraryPage> {
                                     ),
                                   ],
                                 )
-                              : FavoriteButton(game, widget.library),
+                              : Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    CompareButton(
+                                      game,
+                                      widget.compare,
+                                      onOpenCompare: widget.onOpenCompare,
+                                    ),
+                                    FavoriteButton(game, widget.library),
+                                  ],
+                                ),
                         );
                       },
                     ),

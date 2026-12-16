@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../core/app_theme.dart';
 import '../model/game.dart';
 import '../viewmodel/catalog_viewmodel.dart';
+import '../viewmodel/comparison_viewmodel.dart';
 import '../widgets/common.dart';
+import '../widgets/compare_button.dart';
 import '../widgets/favorite_button.dart';
 import '../viewmodel/library_viewmodel.dart';
 
@@ -12,12 +14,16 @@ class Home extends StatefulWidget {
     super.key,
     required this.catalog,
     required this.library,
+    required this.compare,
     required this.onExplore,
+    required this.onOpenCompare,
   });
 
   final CatalogViewModel catalog;
   final LibraryViewModel library;
+  final ComparisonViewModel compare;
   final VoidCallback onExplore;
+  final VoidCallback onOpenCompare;
 
   @override
   State<Home> createState() => _HomeState();
@@ -117,7 +123,17 @@ class _HomeState extends State<Home> {
                     return GameCard(
                       game,
                       key: ValueKey(game.id),
-                      actions: FavoriteButton(game, widget.library),
+                      actions: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          CompareButton(
+                            game,
+                            widget.compare,
+                            onOpenCompare: widget.onOpenCompare,
+                          ),
+                          FavoriteButton(game, widget.library),
+                        ],
+                      ),
                       caption: game.releaseDate.trim().isEmpty
                           ? null
                           : game.releaseDate,

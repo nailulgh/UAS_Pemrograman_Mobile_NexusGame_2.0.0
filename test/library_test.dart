@@ -105,7 +105,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.widgetWithText(TextField, ' Orbit '), findsOneWidget);
       expect(find.byTooltip('Tambahkan ke favorit'), findsOneWidget);
-      expect(find.byType(NavigationDestination), findsNWidgets(3));
+      expect(find.byType(NavigationDestination), findsNWidgets(4));
       expect(
         requests.where((uri) => uri.path.endsWith('/games')),
         hasLength(1),
