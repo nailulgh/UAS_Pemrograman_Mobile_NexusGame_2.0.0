@@ -242,6 +242,14 @@ class _DetailState extends State<Detail> {
                   trimCollapsedText: '  Selengkapnya',
                   trimExpandedText: '  Ringkas',
                   colorClickableText: accentAmber,
+                  moreStyle: const TextStyle(
+                    color: accentAmber,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  lessStyle: const TextStyle(
+                    color: accentAmber,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
               const SizedBox(height: 16),

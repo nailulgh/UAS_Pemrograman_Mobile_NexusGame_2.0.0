@@ -51,8 +51,9 @@ Set<PlatformFilter> gamePlatforms(String raw) {
 }
 
 DateTime? parseReleaseDate(String? raw) {
-  if (raw == null || raw.length != 10) return null;
-  final match = _isoDate.firstMatch(raw);
+  final trimmed = raw?.trim();
+  if (trimmed == null || trimmed.length != 10) return null;
+  final match = _isoDate.firstMatch(trimmed);
   if (match == null) return null;
   final year = int.parse(match[1]!);
   final month = int.parse(match[2]!);

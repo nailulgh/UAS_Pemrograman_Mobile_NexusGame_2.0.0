@@ -56,4 +56,34 @@ final appTheme = ThemeData(
   textButtonTheme: TextButtonThemeData(
     style: TextButton.styleFrom(foregroundColor: brandSecondary),
   ),
+  outlinedButtonTheme: OutlinedButtonThemeData(
+    style: OutlinedButton.styleFrom(
+      foregroundColor: brandSecondary,
+      side: const BorderSide(color: borderSubtle),
+    ),
+  ),
+  snackBarTheme: const SnackBarThemeData(
+    backgroundColor: bgElevated,
+    contentTextStyle: TextStyle(color: textPrimary),
+    actionTextColor: brandSecondary,
+  ),
+  chipTheme: ChipThemeData(
+    backgroundColor: bgSurface,
+    selectedColor: brandPrimary,
+    checkmarkColor: Colors.white,
+    labelStyle: WidgetStateTextStyle.resolveWith(
+      (states) => TextStyle(
+        color: states.contains(WidgetState.selected)
+            ? Colors.white
+            : textPrimary,
+      ),
+    ),
+    side: WidgetStateBorderSide.resolveWith(
+      (states) => BorderSide(
+        color: states.contains(WidgetState.selected)
+            ? brandPrimary
+            : borderSubtle,
+      ),
+    ),
+  ),
 );

@@ -296,21 +296,33 @@ class ComparePage extends StatelessWidget {
           title: 'OS minimum',
           valueA: displayText(a.minimumSystemRequirements?.os),
           valueB: displayText(b.minimumSystemRequirements?.os),
-          summary: 'Teks asli dari API; tanpa penilaian kompatibilitas.',
+          summary: _rawComparisonSummary(
+            a.minimumSystemRequirements?.os,
+            b.minimumSystemRequirements?.os,
+            'Teks asli dari API; tanpa penilaian kompatibilitas.',
+          ),
         ),
         _attributeCard(
           context,
           title: 'Prosesor minimum',
           valueA: displayText(a.minimumSystemRequirements?.processor),
           valueB: displayText(b.minimumSystemRequirements?.processor),
-          summary: 'Teks asli dari API; tanpa penilaian performa.',
+          summary: _rawComparisonSummary(
+            a.minimumSystemRequirements?.processor,
+            b.minimumSystemRequirements?.processor,
+            'Teks asli dari API; tanpa penilaian performa.',
+          ),
         ),
         _attributeCard(
           context,
           title: 'Grafis minimum',
           valueA: displayText(a.minimumSystemRequirements?.graphics),
           valueB: displayText(b.minimumSystemRequirements?.graphics),
-          summary: 'Teks asli dari API; tanpa penilaian performa.',
+          summary: _rawComparisonSummary(
+            a.minimumSystemRequirements?.graphics,
+            b.minimumSystemRequirements?.graphics,
+            'Teks asli dari API; tanpa penilaian performa.',
+          ),
         ),
         const SizedBox(height: 8),
         const Text(
@@ -319,6 +331,13 @@ class ComparePage extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  String _rawComparisonSummary(String? first, String? second, String fallback) {
+    final missingFirst = first == null || first.trim().isEmpty;
+    final missingSecond = second == null || second.trim().isEmpty;
+    if (missingFirst || missingSecond) return 'Tidak dapat dibandingkan';
+    return fallback;
   }
 
   Widget _attributeCard(

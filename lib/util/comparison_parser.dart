@@ -118,18 +118,18 @@ CapacityDiff compareCapacities(
   final valB = b.megabytes!;
   final diff = (valA - valB).abs();
   final crossUnit = a.unit != b.unit;
+  final suffix = crossUnit ? ' (perkiraan berdasarkan data API)' : '';
   if (diff < 1e-9) {
     return CapacityDiff(
       direction: DiffDirection.equal,
       diffMb: 0,
       crossUnit: crossUnit,
-      summary: 'Setara',
+      summary: 'Setara$suffix',
     );
   }
   final firstLower = valA < valB;
   final lowerName = firstLower ? nameA : nameB;
   final formatted = _formatDiffMb(diff);
-  final suffix = crossUnit ? ' (perkiraan berdasarkan data API)' : '';
   return CapacityDiff(
     direction: firstLower
         ? DiffDirection.firstLower

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:uts_teori_game_app/main.dart';
 import 'package:uts_teori_game_app/model/game.dart';
 import 'package:uts_teori_game_app/util/comparison_parser.dart';
+import 'package:uts_teori_game_app/util/discovery.dart';
 import 'package:uts_teori_game_app/viewmodel/comparison_viewmodel.dart';
 
 import 'fixtures.dart';
@@ -114,7 +115,18 @@ void main() {
         'Game B',
       );
       expect(diffEqual.direction, DiffDirection.equal);
-      expect(diffEqual.summary, 'Setara');
+      expect(diffEqual.crossUnit, isTrue);
+      expect(diffEqual.summary, 'Setara (perkiraan berdasarkan data API)');
+
+      final diffSameUnitEqual = compareCapacities(
+        parseCapacity('1 GB', CapacityKind.memory),
+        parseCapacity('1 GB', CapacityKind.memory),
+        'Game A',
+        'Game B',
+      );
+      expect(diffSameUnitEqual.direction, DiffDirection.equal);
+      expect(diffSameUnitEqual.crossUnit, isFalse);
+      expect(diffSameUnitEqual.summary, 'Setara');
 
       // Lintas unit berbeda menyertakan label perkiraan berdasarkan data API
       final diffCross = compareCapacities(ram512, ram15, 'Game A', 'Game B');
@@ -409,6 +421,24 @@ void main() {
         findsOneWidget,
       );
       expect(tester.takeException(), isNull);
+    },
+  );
+
+  test(
+    'crossUnit equal shows API estimate note and parseReleaseDate trims spaces',
+    () {
+      final equalCross = compareCapacities(
+        parseCapacity('1000 MB', CapacityKind.storage),
+        parseCapacity('1 GB', CapacityKind.storage),
+        'Game A',
+        'Game B',
+      );
+      expect(equalCross.direction, DiffDirection.equal);
+      expect(equalCross.crossUnit, isTrue);
+      expect(equalCross.summary, 'Setara (perkiraan berdasarkan data API)');
+
+      expect(parseReleaseDate(' 2024-02-29 '), DateTime.utc(2024, 2, 29));
+      expect(parseReleaseDate('   '), isNull);
     },
   );
 }

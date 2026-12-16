@@ -14,25 +14,32 @@ Teknik Informatika · Fakultas Sains dan Teknologi · UIN Maulana Malik Ibrahim 
 - **Compare & Game Picker (P2):** membandingkan tepat dua game unik (*Slot A* dan *Slot B*) dengan *Game Picker* yang mencegah duplikasi, fetch detail paralel per slot dengan proteksi respons *stale*, parser konservatif RAM/storage (satuan desimal MB/GB/TB) serta tanggal rilis ISO UTC, tanpa klaim performa atau "pemenang terbaik".
 - **Navigasi terintegrasi:** `MainShell` dengan `IndexedStack` dan `NavigationBar` (*Home*, *Explore*, *Library*, *Compare*) menjaga state tab saat berpindah halaman atau kembali dari `/detail` dan `/compare/select`.
 
+## Tampilan Aplikasi (Android 17)
+
+| Home (4-Tab) | Explore | Detail Game | Compare |
+|---|---|---|---|
+| ![Home](docs/screenshots/01-home-android.png) | ![Explore](docs/screenshots/06-explore-android.png) | ![Detail](docs/screenshots/08-detail-p1-android.png) | ![Compare](docs/screenshots/09-compare-android.png) |
+
 ## Menjalankan di Android
 
-Validasi menggunakan Flutter 3.50.3, Dart 3.14.3, Android SDK 36, dan emulator Android 17 API 37 (`emulator-5554`). Pada lingkungan proyek ini tersedia salinan SDK lokal di `.dart_tool/tooling/flutter/bin/flutter`.
+Validasi menggunakan Flutter 3.50.3, Dart 3.14.3, Android SDK 36, dan emulator Android 17 API 37 (`emulator-5554`).
 
 ```bash
-.dart_tool/tooling/flutter/bin/flutter doctor
-.dart_tool/tooling/flutter/bin/flutter pub get
-.dart_tool/tooling/flutter/bin/flutter devices
-.dart_tool/tooling/flutter/bin/flutter run -d <device-id>
+flutter pub get
+flutter devices
+flutter run
 ```
 
 Untuk verifikasi pengembangan dari root proyek:
 
 ```bash
-.dart_tool/tooling/flutter/bin/dart format --output=none --set-exit-if-changed lib test
-.dart_tool/tooling/flutter/bin/flutter analyze --no-pub
-.dart_tool/tooling/flutter/bin/flutter test --no-pub
-.dart_tool/tooling/flutter/bin/flutter build apk --debug --no-pub
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+flutter test
+flutter build apk --debug
 ```
+
+> **Catatan lingkungan lokal:** Jika `flutter` atau `dart` pada PATH sistem tidak tersedia, gunakan salinan SDK lokal proyek melalui `.dart_tool/tooling/flutter/bin/flutter` dan `.dart_tool/tooling/flutter/bin/dart` (mis. dengan flag `--no-pub` saat offline).
 
 APK debug hasil build berada di `build/app/outputs/flutter-apk/app-debug.apk`. Jika anotasi model berubah, regenerasi dengan `dart run build_runner build --delete-conflicting-outputs`.
 
