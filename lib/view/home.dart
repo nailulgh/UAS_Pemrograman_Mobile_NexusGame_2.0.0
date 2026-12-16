@@ -8,10 +8,16 @@ import '../widgets/favorite_button.dart';
 import '../viewmodel/library_viewmodel.dart';
 
 class Home extends StatefulWidget {
-  const Home({super.key, required this.catalog, required this.library});
+  const Home({
+    super.key,
+    required this.catalog,
+    required this.library,
+    required this.onExplore,
+  });
 
   final CatalogViewModel catalog;
   final LibraryViewModel library;
+  final VoidCallback onExplore;
 
   @override
   State<Home> createState() => _HomeState();
@@ -179,6 +185,17 @@ class _HomeState extends State<Home> {
               onChanged: (_) => _update(() {}),
             ),
           ],
+        ),
+      ),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: TextButton.icon(
+            onPressed: widget.onExplore,
+            icon: const Icon(Icons.explore_outlined),
+            label: const Text('Jelajahi'),
+          ),
         ),
       ),
       SingleChildScrollView(

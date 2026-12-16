@@ -100,9 +100,12 @@ void main() {
       expect(find.text('Belum ada game tersimpan'), findsOneWidget);
       await tester.tap(find.text('Jelajahi Game'));
       await tester.pumpAndSettle();
+      expect(find.text('Jelajahi genre'), findsOneWidget);
+      await tester.tap(find.widgetWithText(NavigationDestination, 'Home'));
+      await tester.pumpAndSettle();
       expect(find.widgetWithText(TextField, ' Orbit '), findsOneWidget);
       expect(find.byTooltip('Tambahkan ke favorit'), findsOneWidget);
-      expect(find.byType(NavigationDestination), findsNWidgets(2));
+      expect(find.byType(NavigationDestination), findsNWidgets(3));
       expect(
         requests.where((uri) => uri.path.endsWith('/games')),
         hasLength(1),

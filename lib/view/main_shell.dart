@@ -3,9 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../viewmodel/catalog_viewmodel.dart';
 import '../viewmodel/library_viewmodel.dart';
 import 'home.dart';
+import 'explore.dart';
 import 'library.dart';
 
-enum MainTab { home, library }
+enum MainTab { home, explore, library }
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key, required this.catalog, required this.library});
@@ -35,10 +36,15 @@ class _MainShellState extends State<MainShell> {
       body: IndexedStack(
         index: MainTab.values.indexOf(_tab),
         children: [
-          Home(catalog: widget.catalog, library: widget.library),
+          Home(
+            catalog: widget.catalog,
+            library: widget.library,
+            onExplore: () => _select(MainTab.explore),
+          ),
+          ExplorePage(catalog: widget.catalog, library: widget.library),
           LibraryPage(
             library: widget.library,
-            onBrowse: () => _select(MainTab.home),
+            onBrowse: () => _select(MainTab.explore),
           ),
         ],
       ),
@@ -50,6 +56,11 @@ class _MainShellState extends State<MainShell> {
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home),
             label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.explore_outlined),
+            selectedIcon: Icon(Icons.explore),
+            label: 'Explore',
           ),
           NavigationDestination(
             icon: Icon(Icons.bookmarks_outlined),

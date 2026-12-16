@@ -37,3 +37,9 @@
 | M-T16 (P0) | Tab Home dan Library, CTA Library kosong, aksi favorit dan kembali sistem berfungsi. | PASS |
 
 Bukti visual berada di [docs/screenshots](screenshots/). Gate teknis **P0 PASS** untuk FR-01–17 dan FR-30–34. M3 dapat dimulai.
+
+## M3 — Explore
+
+- Explore memakai katalog bersama, query independen, genre dari data aktual, filter platform gabungan, dan urutan deterministik. Urutan tanggal menempatkan tanggal kosong atau tidak valid di akhir. Filter sheet memiliki draft yang hanya diterapkan melalui tombol Terapkan.
+- Home mempertahankan chip penyaring lokal dan menyediakan CTA Jelajahi. Shell memakai tiga destinasi dan Library kosong mengarahkan pengguna ke Explore.
+- `flutter analyze --no-pub` PASS. `flutter test --no-pub` PASS 13/13, termasuk T17/T22 dan regresi P0. Uji perangkat P1 dicatat pada M4.
