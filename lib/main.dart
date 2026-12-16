@@ -1,7 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'view/home.dart';
+
+import 'core/app_theme.dart';
 import 'view/detail.dart';
+import 'view/home.dart';
+import 'viewmodel/catalog_viewmodel.dart';
+import 'viewmodel/fetchgame.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -9,44 +13,50 @@ void main() {
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.light,
-      systemNavigationBarColor: Color(0xFF0F0F23),
+      systemNavigationBarColor: bgPrimary,
       systemNavigationBarIconBrightness: Brightness.light,
     ),
   );
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MyApp extends StatefulWidget {
+  const MyApp({super.key, this.api});
+
+  final GameApiService? api;
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'NexusGame Store - Katalog Game FreeToGame',
-      theme: ThemeData(
-        useMaterial3: true,
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF0F0F23),
-        primaryColor: const Color(0xFF7C3AED),
-        colorScheme: const ColorScheme.dark(
-          primary: Color(0xFF7C3AED),
-          secondary: Color(0xFFA78BFA),
-          tertiary: Color(0xFFF59E0B),
-          surface: Color(0xFF1E1C35),
-          onPrimary: Colors.white,
-          onSurface: Color(0xFFF8FAFC),
-        ),
-      ),
-      initialRoute: '/',
-      routes: {
-        '/': (context) => const Home(),
-        '/detail': (context) {
-          final args = ModalRoute.of(context)?.settings.arguments;
-          final gameId = (args is int) ? args : 540;
-          return Detail(gameTerpilih: gameId);
-        },
-      },
-    );
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  late final _api = widget.api ?? GameApiService();
+  late final CatalogViewModel _catalog;
+
+  @override
+  void initState() {
+    super.initState();
+    _catalog = CatalogViewModel(_api)..load();
   }
+
+  @override
+  void dispose() {
+    _catalog.dispose();
+    if (widget.api == null) _api.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    debugShowCheckedModeBanner: false,
+    title: 'NexusGame Store',
+    theme: appTheme,
+    routes: {
+      '/': (context) => Scaffold(body: Home(catalog: _catalog)),
+      '/detail': (context) {
+        final args = ModalRoute.of(context)?.settings.arguments;
+        return Detail(gameTerpilih: args is int ? args : null, api: _api);
+      },
+    },
+  );
 }

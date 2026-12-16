@@ -1,7 +1,7 @@
 name: uts_teori_game_app
-description: "NexusGame Store - Aplikasi Katalog & Informasi Game Free-to-Play Berbasis REST API (UTS Pemrograman Mobile)."
+description: "NexusGame Store - Katalog game free-to-play dan koleksi pribadi (UAS Pemrograman Mobile)."
 publish_to: 'none'
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
   sdk: ^3.13.2
@@ -10,7 +10,8 @@ dependencies:
   flutter:
     sdk: flutter
   http: ^1.1.0
-  json_annotation: ^4.9.0
+  material_ui: ^1.13.0
+  json_annotation: ^4.12.0
   readmore: ^2.2.0
   cupertino_icons: ^1.0.8
 

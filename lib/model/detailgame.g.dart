@@ -9,11 +9,11 @@ part of 'detailgame.dart';
 MinimumSystemRequirements _$MinimumSystemRequirementsFromJson(
   Map<String, dynamic> json,
 ) => MinimumSystemRequirements(
-  os: json['os'] as String?,
-  processor: json['processor'] as String?,
-  memory: json['memory'] as String?,
-  graphics: json['graphics'] as String?,
-  storage: json['storage'] as String?,
+  os: _optionalText(json['os']),
+  processor: _optionalText(json['processor']),
+  memory: _optionalText(json['memory']),
+  graphics: _optionalText(json['graphics']),
+  storage: _optionalText(json['storage']),
 );
 
 Map<String, dynamic> _$MinimumSystemRequirementsToJson(
@@ -26,54 +26,46 @@ Map<String, dynamic> _$MinimumSystemRequirementsToJson(
   'storage': instance.storage,
 };
 
-Screenshot _$ScreenshotFromJson(Map<String, dynamic> json) => Screenshot(
-  id: (json['id'] as num?)?.toInt() ?? 0,
-  image: json['image'] as String? ?? '',
-);
+Screenshot _$ScreenshotFromJson(Map<String, dynamic> json) =>
+    Screenshot(id: (json['id'] as num).toInt(), image: json['image'] as String);
 
 Map<String, dynamic> _$ScreenshotToJson(Screenshot instance) =>
     <String, dynamic>{'id': instance.id, 'image': instance.image};
 
 DetailGame _$DetailGameFromJson(Map<String, dynamic> json) => DetailGame(
-  id: (json['id'] as num?)?.toInt() ?? 0,
-  title: json['title'] as String? ?? '',
-  thumbnail: json['thumbnail'] as String? ?? '',
-  status: json['status'] as String? ?? 'Live',
-  shortDescription: json['short_description'] as String? ?? '',
-  description: json['description'] as String? ?? '',
-  gameUrl: json['game_url'] as String? ?? '',
-  genre: json['genre'] as String? ?? '',
-  platform: json['platform'] as String? ?? '',
-  publisher: json['publisher'] as String? ?? '-',
-  developer: json['developer'] as String? ?? '-',
-  releaseDate: json['release_date'] as String? ?? '-',
-  freetogameProfileUrl: json['freetogame_profile_url'] as String? ?? '',
-  minimumSystemRequirements: json['minimum_system_requirements'] == null
-      ? null
-      : MinimumSystemRequirements.fromJson(
-          json['minimum_system_requirements'] as Map<String, dynamic>,
-        ),
-  screenshots: (json['screenshots'] as List<dynamic>?)
-          ?.map((e) => Screenshot.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      [],
+  id: requireGameId(json['id']),
+  title: requireGameTitle(json['title']),
+  thumbnail: gameText(json['thumbnail']),
+  status: gameText(json['status']),
+  shortDescription: gameText(json['short_description']),
+  description: gameText(json['description']),
+  gameUrl: gameText(json['game_url']),
+  genre: gameText(json['genre']),
+  platform: gameText(json['platform']),
+  publisher: gameText(json['publisher']),
+  developer: gameText(json['developer']),
+  releaseDate: gameText(json['release_date']),
+  freetogameProfileUrl: gameText(json['freetogame_profile_url']),
+  minimumSystemRequirements: _requirements(json['minimum_system_requirements']),
+  screenshots: _screenshots(json['screenshots']),
 );
 
-Map<String, dynamic> _$DetailGameToJson(DetailGame instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'title': instance.title,
-      'thumbnail': instance.thumbnail,
-      'status': instance.status,
-      'short_description': instance.shortDescription,
-      'description': instance.description,
-      'game_url': instance.gameUrl,
-      'genre': instance.genre,
-      'platform': instance.platform,
-      'publisher': instance.publisher,
-      'developer': instance.developer,
-      'release_date': instance.releaseDate,
-      'freetogame_profile_url': instance.freetogameProfileUrl,
-      'minimum_system_requirements': instance.minimumSystemRequirements,
-      'screenshots': instance.screenshots,
-    };
+Map<String, dynamic> _$DetailGameToJson(
+  DetailGame instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'title': instance.title,
+  'thumbnail': instance.thumbnail,
+  'status': instance.status,
+  'short_description': instance.shortDescription,
+  'description': instance.description,
+  'game_url': instance.gameUrl,
+  'genre': instance.genre,
+  'platform': instance.platform,
+  'publisher': instance.publisher,
+  'developer': instance.developer,
+  'release_date': instance.releaseDate,
+  'freetogame_profile_url': instance.freetogameProfileUrl,
+  'minimum_system_requirements': instance.minimumSystemRequirements?.toJson(),
+  'screenshots': instance.screenshots.map((e) => e.toJson()).toList(),
+};

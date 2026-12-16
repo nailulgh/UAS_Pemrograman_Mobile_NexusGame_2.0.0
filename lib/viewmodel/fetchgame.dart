@@ -1,37 +1,85 @@
+import 'dart:async';
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
+
+import '../model/detailgame.dart';
 import '../model/game.dart';
 
-/// Mengambil daftar seluruh game free-to-play dari endpoint FreeToGame API.
-Future<List<Game>> fetchGames() async {
-  final response = await http.get(
-    Uri.parse('https://www.freetogame.com/api/games'),
-  );
+class GameApiException implements Exception {
+  const GameApiException(this.message);
 
-  if (response.statusCode == 200) {
-    final List<dynamic> jsonData = json.decode(response.body);
-    return jsonData
-        .map((item) => Game.fromJson(item as Map<String, dynamic>))
-        .toList();
-  } else {
-    throw Exception('Gagal mengambil data game (HTTP ${response.statusCode})');
-  }
+  final String message;
 }
 
-/// Mengambil informasi detail game spesifik berdasarkan [idGame] dari API.
-Future<Map<String, dynamic>> fetchDataFromAPI(int idGame) async {
-  final response = await http.get(
-    Uri.parse('https://www.freetogame.com/api/game?id=$idGame'),
-  );
+class GameApiService {
+  GameApiService({
+    http.Client? client,
+    this.timeout = const Duration(seconds: 15),
+  }) : _client = client ?? http.Client();
 
-  if (response.statusCode == 200) {
-    final jsonData = json.decode(response.body);
-    if (jsonData != null && jsonData is Map<String, dynamic>) {
-      return jsonData;
-    } else {
-      throw Exception('Format data dari API tidak sesuai yang diharapkan');
+  final http.Client _client;
+  final Duration timeout;
+
+  Future<List<Game>> fetchGames() async {
+    final data = await _get('games');
+    if (data is! List) throw _badData;
+    final games = <int, Game>{};
+    for (final item in data.whereType<Map<String, dynamic>>()) {
+      try {
+        final game = Game.fromJson(item);
+        games.putIfAbsent(game.id, () => game);
+      } on FormatException {
+        // Keep valid entries when the source contains a malformed item.
+      }
     }
-  } else {
-    throw Exception('Gagal mengambil detail game dari API (HTTP ${response.statusCode})');
+    if (data.isNotEmpty && games.isEmpty) throw _badData;
+    return List.unmodifiable(games.values);
   }
+
+  Future<DetailGame> fetchDetail(int id) async {
+    if (id <= 0) throw const GameApiException('ID game tidak valid.');
+    final data = await _get('game', {'id': id.toString()});
+    if (data is! Map<String, dynamic> || data['id'] != id) throw _badData;
+    try {
+      return DetailGame.fromJson(data);
+    } on FormatException {
+      throw _badData;
+    }
+  }
+
+  static const _badData = GameApiException('Data dari FreeToGame tidak valid.');
+
+  Future<Object?> _get(String path, [Map<String, String>? query]) async {
+    try {
+      final uri = Uri.https('www.freetogame.com', '/api/$path', query);
+      final response = await _client.get(uri).timeout(timeout);
+      if (response.statusCode != 200) {
+        throw GameApiException(
+          'FreeToGame gagal merespons (HTTP ${response.statusCode}).',
+        );
+      }
+      return jsonDecode(utf8.decode(response.bodyBytes));
+    } on TimeoutException {
+      throw const GameApiException(
+        'Waktu tunggu habis. Periksa koneksi internet.',
+      );
+    } on http.ClientException {
+      throw const GameApiException(
+        'Gagal terhubung. Periksa koneksi internet.',
+      );
+    } on FormatException {
+      throw _badData;
+    } on GameApiException {
+      rethrow;
+    } catch (_) {
+      throw const GameApiException('Terjadi kesalahan saat memuat data game.');
+    }
+  }
+
+  void close() => _client.close();
 }
+
+String apiMessage(Object? error) => error is GameApiException
+    ? error.message
+    : 'Terjadi kesalahan saat memuat data game.';
