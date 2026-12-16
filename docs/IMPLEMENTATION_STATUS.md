@@ -43,3 +43,14 @@ Bukti visual berada di [docs/screenshots](screenshots/). Gate teknis **P0 PASS**
 - Explore memakai katalog bersama, query independen, genre dari data aktual, filter platform gabungan, dan urutan deterministik. Urutan tanggal menempatkan tanggal kosong atau tidak valid di akhir. Filter sheet memiliki draft yang hanya diterapkan melalui tombol Terapkan.
 - Home mempertahankan chip penyaring lokal dan menyediakan CTA Jelajahi. Shell memakai tiga destinasi dan Library kosong mengarahkan pengguna ke Explore.
 - `flutter analyze --no-pub` PASS. `flutter test --no-pub` PASS 13/13, termasuk T17/T22 dan regresi P0. Uji perangkat P1 dicatat pada M4.
+
+## M4 — Convenience P1 dan gate teknis P1
+
+- Riwayat kunjungan disimpan pada key terpisah `nexusgame.history.v1` melalui `LibraryViewModel` (`CollectionKind.history`), dicatat otomatis saat Detail valid berhasil dimuat, dedup ID, urut terbaru, batas maksimal 50 entri, pencarian terpisah dari Favorit, hapus satuan, dan hapus semua dengan dialog konfirmasi.
+- Rekomendasi **Game Serupa** memakai fungsi deterministik `similarGames` (§7.4) dari katalog bersama tanpa permintaan Detail tambahan.
+- CTA **Website game** memvalidasi URL HTTP/HTTPS lewat `validGameWebsite` sebelum membuka browser eksternal melalui `url_launcher` (`url_opener.dart`) dengan `<queries>` HTTP/HTTPS pada `AndroidManifest.xml`.
+- `dart format lib test` PASS. `flutter analyze --no-pub` PASS tanpa temuan. `flutter test --no-pub` PASS 21/21 (T01–T09, T15–T23, T25 P0/P1).
+- `flutter build apk --debug --no-pub` PASS (`build/app/outputs/flutter-apk/app-debug.apk`).
+- Uji manual pada `emulator-5554` (Android 17 API 37): Explore memuat 419 game dan filter PC menghasilkan 357 hasil; Detail Overwatch menampilkan `Website game` dan `Game Serupa`; Riwayat mencatat kunjungan Overwatch dengan timestamp lokal dan bertahan setelah `am force-stop`.
+- Bukti screenshot P1: [06-explore-android.png](screenshots/06-explore-android.png), [07-riwayat-android.png](screenshots/07-riwayat-android.png), [08-detail-p1-android.png](screenshots/08-detail-p1-android.png).
+- Gate teknis **P1 PASS** untuk FR-35–46 dan regresi P0. M5 (Game Comparison P2) dapat dimulai.

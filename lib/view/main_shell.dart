@@ -9,10 +9,16 @@ import 'library.dart';
 enum MainTab { home, explore, library }
 
 class MainShell extends StatefulWidget {
-  const MainShell({super.key, required this.catalog, required this.library});
+  const MainShell({
+    super.key,
+    required this.catalog,
+    required this.library,
+    required this.history,
+  });
 
   final CatalogViewModel catalog;
   final LibraryViewModel library;
+  final LibraryViewModel history;
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -44,6 +50,7 @@ class _MainShellState extends State<MainShell> {
           ExplorePage(catalog: widget.catalog, library: widget.library),
           LibraryPage(
             library: widget.library,
+            history: widget.history,
             onBrowse: () => _select(MainTab.explore),
           ),
         ],

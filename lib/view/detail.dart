@@ -1,9 +1,14 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:readmore/readmore.dart';
 
 import '../core/app_theme.dart';
 import '../model/detailgame.dart';
 import '../model/game.dart';
+import '../service/url_opener.dart';
+import '../util/discovery.dart';
+import '../viewmodel/catalog_viewmodel.dart';
 import '../viewmodel/fetchgame.dart';
 import '../widgets/common.dart';
 import '../widgets/favorite_button.dart';
@@ -15,11 +20,17 @@ class Detail extends StatefulWidget {
     required this.gameTerpilih,
     required this.api,
     required this.library,
+    required this.history,
+    required this.catalog,
+    required this.urlOpener,
   });
 
   final int? gameTerpilih;
   final GameApiService api;
   final LibraryViewModel library;
+  final LibraryViewModel history;
+  final CatalogViewModel catalog;
+  final UrlOpener urlOpener;
 
   @override
   State<Detail> createState() => _DetailState();
@@ -32,7 +43,36 @@ class _DetailState extends State<Detail> {
   void initState() {
     super.initState();
     final id = widget.gameTerpilih;
-    if (id != null && id > 0) _request = widget.api.fetchDetail(id);
+    if (id != null && id > 0) _request = _loadDetail(id);
+  }
+
+  Future<DetailGame> _loadDetail(int id) async {
+    final game = await widget.api.fetchDetail(id);
+    if (mounted && ModalRoute.of(context)?.isCurrent == true) {
+      unawaited(_recordVisit(game.toSummary()));
+    }
+    return game;
+  }
+
+  Future<void> _recordVisit(Game game) async {
+    final history = widget.history;
+    await history.restore();
+    if (!mounted) return;
+    final result = await history.add(game);
+    if (!mounted ||
+        result != SaveResult.failed ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text('Kunjungan gagal dicatat.'),
+        action: SnackBarAction(
+          label: 'Coba lagi',
+          onPressed: () => _recordVisit(game),
+        ),
+      ),
+    );
   }
 
   @override
@@ -73,9 +113,7 @@ class _DetailState extends State<Detail> {
                             icon: Icons.cloud_off_outlined,
                             action: 'Coba lagi',
                             onAction: () => setState(() {
-                              _request = widget.api.fetchDetail(
-                                widget.gameTerpilih!,
-                              );
+                              _request = _loadDetail(widget.gameTerpilih!);
                             }),
                           ),
                   ),
@@ -156,6 +194,8 @@ class _DetailState extends State<Detail> {
                 },
               ),
               const SizedBox(height: 16),
+              _website(game),
+              const SizedBox(height: 16),
               _panel(
                 'Deskripsi Game',
                 ReadMoreText(
@@ -203,12 +243,95 @@ class _DetailState extends State<Detail> {
                     ),
                   ),
                 ),
+              _recommendations(game.toSummary()),
             ],
           ),
         ),
       ],
     );
   }
+
+  Widget _website(DetailGame game) => ListenableBuilder(
+    listenable: widget.catalog,
+    builder: (context, _) {
+      var source = game.gameUrl;
+      if (source.trim().isEmpty) {
+        for (final entry in widget.catalog.games ?? const <Game>[]) {
+          if (entry.id == game.id) {
+            source = entry.gameUrl;
+            break;
+          }
+        }
+      }
+      final uri = validGameWebsite(source);
+      if (uri == null) {
+        return const Text(
+          'Website game tidak tersedia.',
+          style: TextStyle(color: textSecondary),
+        );
+      }
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          OutlinedButton.icon(
+            onPressed: () => _launch(source),
+            icon: const Icon(Icons.open_in_new),
+            label: const Text('Website game'),
+          ),
+          Text(uri.host, style: const TextStyle(color: textSecondary)),
+        ],
+      );
+    },
+  );
+
+  Future<void> _launch(String source) async {
+    final uri = validGameWebsite(source);
+    var opened = false;
+    try {
+      if (uri != null) opened = await widget.urlOpener(uri);
+    } catch (_) {
+      opened = false;
+    }
+    if (!mounted || opened) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Website game gagal dibuka.')));
+  }
+
+  Widget _recommendations(Game current) => ListenableBuilder(
+    listenable: widget.catalog,
+    builder: (context, _) {
+      if (current.genre.trim().isEmpty) return const SizedBox.shrink();
+      final catalog = widget.catalog;
+      final games = similarGames(current, catalog.games ?? const []);
+      return Padding(
+        padding: const EdgeInsets.only(top: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('Game Serupa', style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            if (catalog.loading)
+              const PageMessage('Memuat katalog game…', loading: true)
+            else if (catalog.error != null)
+              PageMessage(
+                catalog.error!,
+                action: 'Coba lagi',
+                onAction: catalog.load,
+              )
+            else if (games.isEmpty)
+              const Text(
+                'Belum ada game serupa dari katalog.',
+                style: TextStyle(color: textSecondary),
+              )
+            else
+              for (final game in games)
+                GameCard(game, actions: FavoriteButton(game, widget.library)),
+          ],
+        ),
+      );
+    },
+  );
 
   Widget _badge(String text, Color color) => DecoratedBox(
     decoration: BoxDecoration(
