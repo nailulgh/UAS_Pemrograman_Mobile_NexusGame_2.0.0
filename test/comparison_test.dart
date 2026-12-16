@@ -332,6 +332,9 @@ void main() {
       await tester.tap(find.text('Pilih Game'));
       await tester.pumpAndSettle();
       expect(find.text('Sudah dipilih di slot lain'), findsOneWidget);
+      await tester.tap(find.text('Apex Alpha'));
+      await tester.pumpAndSettle();
+      expect(find.text('Pilih Slot B'), findsOneWidget);
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       expect(
@@ -339,10 +342,10 @@ void main() {
         findsOneWidget,
       );
 
-      // Pilih Game 2 (Beta Strike) dari Game Picker
+      // Pilih Game 2 (Beta Strike) melalui tombol + pada Game Picker
       await tester.tap(find.text('Pilih Game'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Beta Strike'));
+      await tester.tap(find.byTooltip('Pilih Beta Strike'));
       await tester.pumpAndSettle();
 
       // Verifikasi hasil perbandingan RAM, Storage, Tanggal rilis, teks CPU tanpa ranking & disclaimer

@@ -104,27 +104,40 @@ class _GamePickerPageState extends State<GamePickerPage> {
                     itemBuilder: (context, index) {
                       final game = filtered[index];
                       final excluded = game.id == widget.excludedId;
+                      void selectGame() {
+                        FocusManager.instance.primaryFocus?.unfocus();
+                        Navigator.of(context).pop(game);
+                      }
+
                       return Opacity(
                         opacity: excluded ? 0.5 : 1,
                         child: GameCard(
                           game,
                           key: ValueKey(game.id),
+                          enabled: !excluded,
                           caption: excluded
                               ? 'Sudah dipilih di slot lain'
                               : null,
-                          onOpen: excluded
-                              ? () {}
-                              : () {
-                                  FocusManager.instance.primaryFocus?.unfocus();
-                                  Navigator.of(context).pop(game);
-                                },
-                          actions: Padding(
-                            padding: const EdgeInsets.only(right: 12),
-                            child: Icon(
-                              excluded ? Icons.block : Icons.add_circle_outline,
-                              color: excluded ? textSecondary : brandSecondary,
-                            ),
-                          ),
+                          onOpen: excluded ? null : selectGame,
+                          actions: excluded
+                              ? const Tooltip(
+                                  message: 'Sudah dipilih di slot lain',
+                                  child: SizedBox.square(
+                                    dimension: 48,
+                                    child: Icon(
+                                      Icons.block,
+                                      color: textSecondary,
+                                    ),
+                                  ),
+                                )
+                              : IconButton(
+                                  tooltip: 'Pilih ${game.title}',
+                                  onPressed: selectGame,
+                                  icon: const Icon(
+                                    Icons.add_circle_outline,
+                                    color: brandSecondary,
+                                  ),
+                                ),
                         ),
                       );
                     },

@@ -111,12 +111,14 @@ class GameCard extends StatelessWidget {
     this.actions,
     this.onOpen,
     this.caption,
+    this.enabled = true,
   });
 
   final Game game;
   final Widget? actions;
   final VoidCallback? onOpen;
   final String? caption;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) => Card(
@@ -130,7 +132,9 @@ class GameCard extends StatelessWidget {
       children: [
         Expanded(
           child: InkWell(
-            onTap: onOpen ?? () => openDetail(context, game.id),
+            onTap: enabled
+                ? (onOpen ?? () => openDetail(context, game.id))
+                : null,
             child: Padding(
               padding: const EdgeInsets.all(10),
               child: Row(

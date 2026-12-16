@@ -1,6 +1,6 @@
 # NexusGame Store 2.0.0
 
-Aplikasi Android untuk menelusuri game free-to-play melalui REST API [FreeToGame](https://www.freetogame.com/api-doc). Proyek UAS Pemrograman Mobile ini melanjutkan [NexusGame Store versi UTS](https://github.com/nailulgh/UTS_Teory_Game_App) dari commit `8e67056` pada branch terpisah `uas/nexusgame-store-2.0`.
+Aplikasi Android untuk menelusuri game free-to-play melalui REST API [FreeToGame](https://www.freetogame.com/api-doc). Proyek UAS Pemrograman Mobile ini melanjutkan [NexusGame Store versi UTS](https://github.com/nailulgh/UTS_Teory_Game_App) dari commit `8e67056` pada branch `uas/nexusgame-store-2.0` dan dipublikasikan pada repository [UAS_Pemrograman_Mobile_NexusGame_2.0.0](https://github.com/nailulgh/UAS_Pemrograman_Mobile_NexusGame_2.0.0).
 
 **Muhammad Nailul Ghufron Majid (240605110160)**
 Teknik Informatika · Fakultas Sains dan Teknologi · UIN Maulana Malik Ibrahim Malang
