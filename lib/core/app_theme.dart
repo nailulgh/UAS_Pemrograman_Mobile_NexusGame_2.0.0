@@ -41,9 +41,16 @@ final appTheme = ThemeData(
       borderSide: const BorderSide(color: brandSecondary),
     ),
   ),
-  navigationBarTheme: const NavigationBarThemeData(
+  navigationBarTheme: NavigationBarThemeData(
     backgroundColor: bgElevated,
     indicatorColor: brandPrimary,
+    iconTheme: WidgetStateProperty.resolveWith(
+      (states) => IconThemeData(
+        color: states.contains(WidgetState.selected)
+            ? Colors.white
+            : textSecondary,
+      ),
+    ),
     labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
   ),
   textButtonTheme: TextButtonThemeData(

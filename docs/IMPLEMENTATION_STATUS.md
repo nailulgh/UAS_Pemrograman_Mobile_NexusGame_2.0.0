@@ -15,3 +15,25 @@
 - Service bertipe, timeout 15 detik dan error terklasifikasi. `detailgame.g.dart` dibuat ulang oleh `build_runner`. Runner melaporkan bahwa flag `--delete-conflicting-outputs` sudah tidak digunakan. Constraint `json_annotation` diselaraskan ke 4.12.
 - Tema Obsidian tetap Material 3 melalui package Flutter resmi `material_ui`. Pembaruan impor diperlukan untuk menghilangkan deprecation dari SDK aktual.
 - `flutter pub get`, `dart format lib test`, `flutter analyze --no-pub` PASS. `flutter test --no-pub` PASS 5/5 (T01–T05). Shell Home–Library disambungkan pada M2.
+
+## M2 — Personal Library dan gate P0
+
+- Favorit menggunakan `SharedPreferencesAsync` pada `nexusgame.library.v1`. Payload JSON memakai `schemaVersion: 1`, array `favorites`, `game` ringkas dan `addedAt` UTC. Satu antrean write, tanpa pembaruan UI optimistis. Snapshot rusak dapat dicoba baca ulang atau direset setelah konfirmasi.
+- Shell IndexedStack untuk Home dan Library. Tombol kembali Android dari Library membuka Home. Status favorit dibagikan antara kartu Home, Library dan Detail. Android Auto Backup dinonaktifkan untuk koleksi lokal.
+- `flutter test --no-pub` PASS 11/11 (T01–T09, T15–T16 dan T25 aspek P0). `flutter analyze --no-pub` PASS tanpa temuan.
+- Build Android memakai Gradle 9.5.0, AGP 9.3.1 dan plugin Kotlin 2.4.20, sesuai template SDK yang dipakai untuk validasi.
+- `flutter build apk --debug --no-pub` menghasilkan `build/app/outputs/flutter-apk/app-debug.apk`. Percobaan pertama menjalankan dua build dengan SDK yang sama dan memicu benturan cache Kotlin. Build diteruskan secara berurutan dan build ulang lulus.
+- `flutter run -d emulator-5554 --debug --no-pub --no-resident --use-application-binary build/app/outputs/flutter-apk/app-debug.apk` menginstal dan menjalankan aplikasi. Katalog live saat pengujian berisi 419 game.
+- Screenshot pembanding UTS berasal dari kode baseline dalam salinan sementara. Salinan memakai konfigurasi Android kompatibel dan sufiks ID instalasi `.baseline` agar dapat berdampingan pada emulator.
+- Inspeksi screenshot menemukan teks hitam pada chip genre terpilih. Label dan ikon terpilih sekarang memakai putih pada violet dengan rasio 5,70:1. Rasio teks utama pada latar 18,03:1, metadata pada kartu 6,44:1, dan aksen sekunder pada surface elevated 5,36:1.
+
+| Uji manual Android 17 | Hasil aktual | Status |
+|---|---|---|
+| M-T01 | Katalog live 419 game. Pencarian Overwatch dengan chip Menembak menghasilkan satu kartu. Detail, spesifikasi, galeri dan kembali berfungsi. | PASS |
+| M-T02 | Simpan Overwatch dari Home dan PUBG dari Detail. Library menampilkan dua entri. | PASS |
+| M-T03 | Dua entri pulih setelah force stop. Hapus PUBG, force stop, buka lagi, dan Overwatch tetap satu-satunya entri. | PASS |
+| M-T04 | Setelah jaringan emulator dinonaktifkan dan aplikasi dimulai ulang, Library tetap menampilkan Overwatch. Detail menampilkan pesan jaringan, Coba lagi dan Kembali. | PASS |
+| M-T09 | Lebar 320 dp dengan skala teks 1,5. Library dapat dibaca dan Detail bisa digulir sampai spesifikasi. | PASS |
+| M-T16 (P0) | Tab Home dan Library, CTA Library kosong, aksi favorit dan kembali sistem berfungsi. | PASS |
+
+Bukti visual berada di [docs/screenshots](screenshots/). Gate teknis **P0 PASS** untuk FR-01–17 dan FR-30–34. M3 dapat dimulai.

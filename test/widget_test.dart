@@ -1,40 +1,12 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:uts_teori_game_app/main.dart';
-import 'package:uts_teori_game_app/viewmodel/fetchgame.dart';
 
-Map<String, Object?> gameJson(
-  int id, {
-  String? title,
-  String genre = 'Shooter',
-}) => {
-  'id': id,
-  'title': title ?? 'Game $id',
-  'genre': genre,
-  'developer': 'Studio $id',
-  'platform': 'PC (Windows), Web Browser',
-};
-
-http.Response jsonResponse(Object? data) => http.Response(
-  jsonEncode(data),
-  200,
-  headers: {'content-type': 'application/json; charset=utf-8'},
-);
-
-GameApiService mockApi(
-  FutureOr<http.Response> Function(http.Request) response,
-) {
-  final api = GameApiService(
-    client: MockClient((request) async => response(request)),
-  );
-  addTearDown(api.close);
-  return api;
-}
+import 'fixtures.dart';
+import 'memory_store.dart';
 
 void main() {
   testWidgets('T01/T03 katalog lengkap, pencarian dan genre lokal', (
@@ -46,7 +18,7 @@ void main() {
       requests++;
       return result.future;
     });
-    await tester.pumpWidget(MyApp(api: api));
+    await tester.pumpWidget(MyApp(api: api, store: MemoryStore()));
     expect(find.text('Selamat Datang'), findsOneWidget);
     expect(find.text('Memuat katalog game…'), findsOneWidget);
     result.complete(
@@ -96,7 +68,7 @@ void main() {
     final api = mockApi(
       (_) => ++requests == 1 ? http.Response('', 500) : jsonResponse([]),
     );
-    await tester.pumpWidget(MyApp(api: api));
+    await tester.pumpWidget(MyApp(api: api, store: MemoryStore()));
     await tester.pumpAndSettle();
     expect(find.textContaining('HTTP 500'), findsOneWidget);
     await tester.tap(find.text('Coba lagi'));
@@ -121,7 +93,7 @@ void main() {
           'screenshots': null,
         });
       });
-      await tester.pumpWidget(MyApp(api: api));
+      await tester.pumpWidget(MyApp(api: api, store: MemoryStore()));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Game 77').first);
       await tester.pumpAndSettle();

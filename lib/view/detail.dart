@@ -6,12 +6,20 @@ import '../model/detailgame.dart';
 import '../model/game.dart';
 import '../viewmodel/fetchgame.dart';
 import '../widgets/common.dart';
+import '../widgets/favorite_button.dart';
+import '../viewmodel/library_viewmodel.dart';
 
 class Detail extends StatefulWidget {
-  const Detail({super.key, required this.gameTerpilih, required this.api});
+  const Detail({
+    super.key,
+    required this.gameTerpilih,
+    required this.api,
+    required this.library,
+  });
 
   final int? gameTerpilih;
   final GameApiService api;
+  final LibraryViewModel library;
 
   @override
   State<Detail> createState() => _DetailState();
@@ -38,6 +46,9 @@ class _DetailState extends State<Detail> {
         appBar: AppBar(
           leading: const BackButton(),
           title: const Text('Detail Game'),
+          actions: [
+            if (game != null) FavoriteButton(game.toSummary(), widget.library),
+          ],
         ),
         body: SafeArea(
           top: false,

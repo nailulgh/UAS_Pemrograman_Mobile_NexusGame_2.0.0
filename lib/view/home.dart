@@ -4,11 +4,14 @@ import '../core/app_theme.dart';
 import '../model/game.dart';
 import '../viewmodel/catalog_viewmodel.dart';
 import '../widgets/common.dart';
+import '../widgets/favorite_button.dart';
+import '../viewmodel/library_viewmodel.dart';
 
 class Home extends StatefulWidget {
-  const Home({super.key, required this.catalog});
+  const Home({super.key, required this.catalog, required this.library});
 
   final CatalogViewModel catalog;
+  final LibraryViewModel library;
 
   @override
   State<Home> createState() => _HomeState();
@@ -108,6 +111,7 @@ class _HomeState extends State<Home> {
                     return GameCard(
                       game,
                       key: ValueKey(game.id),
+                      actions: FavoriteButton(game, widget.library),
                       caption: game.releaseDate.trim().isEmpty
                           ? null
                           : game.releaseDate,
@@ -187,7 +191,17 @@ class _HomeState extends State<Home> {
                 padding: const EdgeInsets.only(right: 8),
                 child: ChoiceChip(
                   label: Text(label),
-                  avatar: Icon(icon, size: 18),
+                  labelStyle: TextStyle(
+                    color: _genre == genre ? Colors.white : textPrimary,
+                  ),
+                  avatar: Icon(
+                    icon,
+                    size: 18,
+                    color: _genre == genre ? Colors.white : brandSecondary,
+                  ),
+                  side: BorderSide(
+                    color: _genre == genre ? brandSecondary : borderSubtle,
+                  ),
                   showCheckmark: false,
                   selected: _genre == genre,
                   onSelected: (_) => _update(() => _genre = genre),
@@ -277,6 +291,15 @@ class _HomeState extends State<Home> {
                             ),
                           ),
                         ),
+                      ),
+                    ),
+                    Positioned(
+                      top: 6,
+                      right: 6,
+                      child: Material(
+                        color: bgPrimary.withValues(alpha: .88),
+                        shape: const CircleBorder(),
+                        child: FavoriteButton(game, widget.library),
                       ),
                     ),
                   ],
