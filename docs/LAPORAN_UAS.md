@@ -5,7 +5,7 @@
 
   <div class="cover-lecturer">
     <p><strong>Dosen Pengampu:</strong></p>
-    <p>Dr. Agung Teguh Wibowo Almais, S.Kom, M.T</p>
+    <p>A'la Syauqi, M.Kom.</p>
   </div>
 
   <div class="cover-logo">
