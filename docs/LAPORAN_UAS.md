@@ -1,18 +1,20 @@
 <div class="cover-page">
   <p class="cover-kicker">LAPORAN UJIAN AKHIR SEMESTER (UAS)</p>
   <p class="cover-course">MATA KULIAH PEMROGRAMAN MOBILE</p>
+  <p class="cover-subtitle">(Pengembangan Aplikasi NexusGame Store 2.0 Berbasis Flutter dengan Personal Library, Eksplorasi Game, dan Perbandingan Spesifikasi melalui REST API)</p>
 
-  <h1 class="cover-title">
-    Pengembangan Aplikasi NexusGame Store 2.0 Berbasis Flutter dengan Personal Library, Eksplorasi Game, dan Perbandingan Spesifikasi melalui REST API
-  </h1>
+  <div class="cover-lecturer">
+    <p><strong>Dosen Pengampu:</strong></p>
+    <p>Dr. Agung Teguh Wibowo Almais, S.Kom, M.T</p>
+  </div>
 
   <div class="cover-logo">
     <img src="assets/logo-uin-malang.png" alt="Logo Universitas Islam Negeri Maulana Malik Ibrahim Malang" />
   </div>
 
   <div class="cover-meta">
-    <p class="cover-name"><strong>Muhammad Nailul Ghufron Majid</strong></p>
-    <p>NIM. 240605110160</p>
+    <p>Nama : Muhammad Nailul Ghufron Majid</p>
+    <p>NIM : 240605110160</p>
   </div>
 
   <div class="cover-inst">
@@ -125,7 +127,7 @@ test/
 | `readmore` (`^2.2.0`) | UI Detail (UTS) | Menyediakan fitur ringkas dan perluas (*expand/collapse*) teks deskripsi panjang pada halaman Detail Game. |
 | `shared_preferences` (`^2.5.6`) | Penyimpanan Lokal (UAS P0/P1) | Menyimpan snapshot JSON berversi untuk **Favorit** (`nexusgame.library.v1`) dan **Riwayat** (`nexusgame.history.v1`) melalui `SharedPreferencesAsync` agar bertahan saat *offline* maupun setelah restart. |
 | `url_launcher` (`^6.3.3`) | Eksternal Browser (UAS P1) | Membuka URL website game tervalidasi ke browser eksternal (`LaunchMode.externalApplication`) dengan deklarasi `<queries>` HTTP/HTTPS di `AndroidManifest.xml`. |
-| `flutter_test` & `flutter_lints` | Pengujian & Kualitas | Menjalankan 25 pengujian otomatis (unit & widget test) secara deterministik serta menegakkan analisis statis Dart/Flutter. |
+| `flutter_test` & `flutter_lints` | Pengujian & Kualitas | Menjalankan 27 pengujian otomatis (unit & widget test) secara deterministik serta menegakkan analisis statis Dart/Flutter. |
 
 ---
 
@@ -358,7 +360,7 @@ CapacityValue parseCapacity(String? raw, CapacityKind kind) {
 
 ### 2.4 Pengujian Aplikasi
 
-Pengujian dilakukan menggunakan dua pendekatan: (1) pemeriksaan statis serta 25 pengujian otomatis deterministik dengan `MockClient` dan `MemoryStore` (tanpa ketergantungan jaringan langsung), dan (2) pengujian manual langsung pada emulator **Android 17 (API 37, `Medium_Phone_API_37.0`)** dengan REST API FreeToGame nyata.
+Pengujian dilakukan menggunakan dua pendekatan: (1) pemeriksaan statis serta 27 pengujian otomatis deterministik dengan `MockClient` dan `MemoryStore` (tanpa ketergantungan jaringan langsung), dan (2) pengujian manual langsung pada emulator **Android 17 (API 37, `Medium_Phone_API_37.0`)** dengan REST API FreeToGame nyata.
 
 #### Ringkasan Pemeriksaan Teknis Akhir
 
@@ -366,7 +368,7 @@ Pengujian dilakukan menggunakan dua pendekatan: (1) pemeriksaan statis serta 25 
 |---|---|---|
 | Format Kode | `dart format --output=none --set-exit-if-changed lib test` | **PASS** — 31 file terformat rapi (0 perubahan) |
 | Analisis Statis | `flutter analyze --no-pub` | **PASS** — 0 *issues* |
-| Automated Test | `flutter test --no-pub` | **PASS** — 25/25 kasus uji lulus |
+| Automated Test | `flutter test --no-pub` | **PASS** — 27/27 kasus uji lulus |
 | Build Android APK | `flutter build apk --debug --no-pub` | **PASS** — `build/app/outputs/flutter-apk/app-debug.apk` |
 
 #### Tabel Pengujian Otomatis (`flutter test`)
@@ -378,7 +380,7 @@ Pengujian dilakukan menggunakan dua pendekatan: (1) pemeriksaan statis serta 25 
 | T06–T09, T15, T16, T25 | `test/library_test.dart` | Antrean tulis serial, dedup favorit, *snapshot* rusak & reset eksplisit, sinkronisasi lintas tab, mode offline, layar 320 dp skala 1,8× | **PASS** (5/5) |
 | T17, T22 | `test/explore_test.dart` | Kategori genre dinamis, filter platform gabungan, sort deterministik (tanggal invalid di akhir), *cancel/apply/reset* filter, state terpisah dari Home | **PASS** (2/2) |
 | T18–T21, T23 | `test/p1_convenience_test.dart` | Riwayat unik maks 50, hapus satuan/semua terkonfirmasi tanpa ubah favorit, *Game Serupa* maks 6 tanpa extra fetch, validator URL ketat, layar sempit P1 | **PASS** (8/8) |
-| T10–T14, T24, T25 | `test/comparison_test.dart` | Parser kapasitas & tanggal kalender ISO *leap year*, tolak duplikat slot, proteksi respons *stale*, retry parsial, tombol `+` pada `GamePickerPage`, UI 2 kolom 320 dp | **PASS** (4/4) |
+| T10–T14, T24, T25 | `test/comparison_test.dart` | Parser kapasitas & tanggal kalender ISO *leap year*, tolak duplikat slot, proteksi respons *stale*, dialog slot penuh, retry parsial, tombol `+` pada `GamePickerPage`, UI 2 kolom 320 dp | **PASS** (6/6) |
 
 #### Tabel Pengujian Manual Perangkat Android 17 (`Medium_Phone_API_37.0`)
 
@@ -400,7 +402,7 @@ Pengujian dilakukan menggunakan dua pendekatan: (1) pemeriksaan statis serta 25 
 
 Pengembangan aplikasi **NexusGame Store 2.0** telah diselesaikan untuk seluruh cakupan wajib **P0** (penyempurnaan katalog penuh, validasi Detail, *MainShell* terintegrasi, dan *Personal Library* persisten), cakupan **P1** (*Explore* dengan filter/sorting independen, segmen *Riwayat* persisten maks 50 entri, rekomendasi *Game Serupa*, serta akses *Website game* tervalidasi), dan cakupan **P2** (*Game Comparison* dua slot dan *Game Picker* dengan parser kapasitas/tanggal konservatif).
 
-Seluruh verifikasi teknis — `dart format`, `flutter analyze` (0 issues), 25 pengujian otomatis `flutter test` (25/25 lulus), build APK debug, serta pengujian manual langsung pada emulator Android 17 dengan 419 data live dari FreeToGame REST API — berjalan baik dan sesuai dengan rancangan integrasi antarhalaman.
+Seluruh verifikasi teknis — `dart format`, `flutter analyze` (0 issues), 27 pengujian otomatis `flutter test` (27/27 lulus), build APK debug, serta pengujian manual langsung pada emulator Android 17 dengan 419 data live dari FreeToGame REST API — berjalan baik dan sesuai dengan rancangan integrasi antarhalaman.
 
 ### 3.2 Saran
 

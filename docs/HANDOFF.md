@@ -47,7 +47,7 @@ Semua perintah dijalankan setelah edit kode terakhir:
 
 - `.dart_tool/tooling/flutter/bin/dart format --output=none --set-exit-if-changed lib test` → **PASS** (31 file).
 - `.dart_tool/tooling/flutter/bin/flutter analyze --no-pub` → **PASS** (0 issues).
-- `.dart_tool/tooling/flutter/bin/flutter test --no-pub` → **PASS** (25/25 lulus).
+- `.dart_tool/tooling/flutter/bin/flutter test --no-pub` → **PASS** (27/27 lulus).
 - `.dart_tool/tooling/flutter/bin/flutter build apk --debug --no-pub` → **PASS** (`build/app/outputs/flutter-apk/app-debug.apk`).
 - Uji manual pada `emulator-5554` (Android 17 API 37) → **PASS** untuk P0, P1, dan P2 dengan bukti tangkapan layar di `docs/screenshots/`.
 

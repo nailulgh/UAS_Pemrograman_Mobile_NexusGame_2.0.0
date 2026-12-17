@@ -71,7 +71,7 @@ Bukti visual berada di [docs/screenshots](screenshots/). Gate teknis **P0 PASS**
 - Pemeriksaan akhir setelah seluruh perubahan kode:
   - `.dart_tool/tooling/flutter/bin/dart format --output=none --set-exit-if-changed lib test` PASS (31 file, 0 perubahan).
   - `.dart_tool/tooling/flutter/bin/flutter analyze --no-pub` PASS (0 issues).
-  - `.dart_tool/tooling/flutter/bin/flutter test --no-pub` PASS (25/25 lulus).
+  - `.dart_tool/tooling/flutter/bin/flutter test --no-pub` PASS (27/27 lulus).
   - `.dart_tool/tooling/flutter/bin/flutter build apk --debug --no-pub` PASS (`build/app/outputs/flutter-apk/app-debug.apk`).
 - Dokumentasi diperbarui: [README.md](../README.md), [LAPORAN_UAS.md](LAPORAN_UAS.md), [LAPORAN_UAS_NexusGame_Store_2.0.pdf](LAPORAN_UAS_NexusGame_Store_2.0.pdf), [HANDOFF.md](HANDOFF.md), dan dokumen ini.
 - Publikasi GitHub: remote `uas` mengarah ke `https://github.com/nailulgh/UAS_Pemrograman_Mobile_NexusGame_2.0.0.git` (branch `main` dan `uas/nexusgame-store-2.0`), sementara repo UTS asli (`origin` → `https://github.com/nailulgh/UTS_Teory_Game_App`, branch `main` @ `31be5b5`) tetap utuh dan hanya menambahkan tautan ke repo UAS di `README.md`.

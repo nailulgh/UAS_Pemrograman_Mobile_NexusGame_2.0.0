@@ -53,7 +53,7 @@ APK debug hasil build berada di `build/app/outputs/flutter-apk/app-debug.apk`. J
 | `readmore` | Perluas dan ringkas deskripsi pada Detail. |
 | `shared_preferences` | Persistensi snapshot lokal berversi untuk Favorit dan Riwayat (timestamp UTC). |
 | `url_launcher` | Pembukaan `game_url` HTTP/HTTPS tervalidasi pada browser eksternal. |
-| `flutter_test` | 25 unit dan widget test deterministik dengan HTTP tiruan dan penyimpanan palsu. |
+| `flutter_test` | 27 unit dan widget test deterministik dengan HTTP tiruan dan penyimpanan palsu. |
 
 ## Keterbatasan & Catatan Data
 
