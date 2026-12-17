@@ -15,13 +15,14 @@
   <div class="cover-meta">
     <p>Nama : Muhammad Nailul Ghufron Majid</p>
     <p>NIM : 240605110160</p>
+    <p>Mata Kuliah : Pemrograman Mobile</p>
   </div>
 
   <div class="cover-inst">
-    <p>PROGRAM STUDI TEKNIK INFORMATIKA</p>
+    <p>JURUSAN TEKNIK INFORMATIKA</p>
     <p>FAKULTAS SAINS DAN TEKNOLOGI</p>
     <p>UNIVERSITAS ISLAM NEGERI MAULANA MALIK IBRAHIM MALANG</p>
-    <p><strong>2026</strong></p>
+    <p><strong>GANJIL 2026</strong></p>
   </div>
 </div>
 
